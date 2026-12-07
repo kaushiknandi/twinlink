@@ -50,3 +50,7 @@ Performance depends on the two routes and the host's capacity. To compare speeds
 Double-click **build.cmd** to compile the C# source with the Windows .NET Framework compiler. **Start TwinLink.cmd** opens the compiled application and builds it if the executable is missing.
 
 Run **tests/run.cmd** to exercise the downloader against a local HTTP test server. The tests use two loopback source addresses, verify the completed bytes and cover late attachment, refused range requests, timeouts, redirects, interrupted responses, unknown file sizes and cancellation. They do not use mobile data.
+
+## License
+
+TwinLink is available under the [MIT License](LICENSE).
