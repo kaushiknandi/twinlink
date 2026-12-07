@@ -2,9 +2,19 @@
 
 TwinLink downloads a direct HTTP or HTTPS file on Windows. You can start on home Wi-Fi and plug in USB tethering during the download. The window shows how much of the file each connection supplied, live speeds in Mbps, the combined speed, elapsed time and estimated time remaining, and remaining size based on verified download progress.
 
+## Try TwinLink from source
+
+Choose **Code → Download ZIP** on GitHub, extract the archive and double-click **Start TwinLink.cmd**. It builds the Windows application on first launch.
+
+TwinLink began as a computer networks project. It lets learners observe HTTP byte ranges, adapter selection and recovery during a real download. Only compatible transfers can use both links. Other applications keep their normal network routing.
+
+- [Networking lab](LAB.md) compares three connection modes and checks file integrity.
+- [Contributor guide and IPv6 roadmap](CONTRIBUTING.md) covers testing and planned work. Adapter binding currently uses IPv4.
+- [Report a reproducible problem](https://github.com/kaushiknandi/twinlink/issues).
+
 ## Use the app
 
-1. Close the older TwinLink window. Extract the ZIP into a new folder and double-click **TwinLink.exe**. Windows 10 or 11 with .NET Framework 4.8 is required.
+1. Open **TwinLink.exe** if the app is not already running. Windows 10 or 11 with .NET Framework 4.8 is required.
 2. Select Wi-Fi as the first connection. Leave **Automatically add USB tethering** selected, or choose a specific second adapter such as **Ethernet 3**. To measure a single connection, choose **Use first connection only**.
 3. Paste the host's direct file download URL and click **Download**. Once the server responds, choose a new filename. TwinLink uses the server's suggested filename when available. It preserves existing files.
 4. To add cellular bandwidth, enable mobile data and USB tethering on the phone. Turn off the phone's Wi-Fi so it uses cellular data. During a ranged download the second connection can join while there are still unassigned parts. Cellular traffic counts toward the phone's data allowance.
@@ -40,5 +50,3 @@ Performance depends on the two routes and the host's capacity. To compare speeds
 Double-click **build.cmd** to compile the C# source with the Windows .NET Framework compiler. **Start TwinLink.cmd** opens the compiled application and builds it if the executable is missing.
 
 Run **tests/run.cmd** to exercise the downloader against a local HTTP test server. The tests use two loopback source addresses, verify the completed bytes and cover late attachment, refused range requests, timeouts, redirects, interrupted responses, unknown file sizes and cancellation. They do not use mobile data.
-
-For GitHub, commit the source, tests, README and build scripts. Attach the ZIP or compiled TwinLink.exe to a release so others can run it without building it.
