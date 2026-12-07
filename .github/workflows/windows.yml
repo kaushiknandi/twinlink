@@ -1,0 +1,22 @@
+name: Windows tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build Windows application
+        shell: cmd
+        run: build.cmd
+      - name: Run local transfer tests
+        shell: cmd
+        run: tests\run.cmd
